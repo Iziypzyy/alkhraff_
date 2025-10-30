@@ -19,32 +19,66 @@ try {
     <meta charset="UTF-8">
     <title>Edit Produk</title>
     <style>
-        :root{--bg:#0f1215;--card:#171b21;--muted:#9aa4b2;--accent:#e63946;--accent2:#f1fa8c;--ink:#e6ebf0;--line:#252b33;}
+        :root{
+            --bg:#ffffff; /* latar putih */
+            --card:#ffffff; /* kartu putih */
+            --muted:#5b7083; /* teks sekunder abu */
+            --accent:#1e88e5; /* biru utama */
+            --accent2:#1565c0; /* biru gelap sebagai aksen */
+            --ink:#1a1a1a; /* teks utama */
+            --line:#e6e9ef; /* garis border terang */
+            --shine:rgba(30,136,229,.08); /* efek kilau biru */
+        }
         *{box-sizing:border-box}
-        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:linear-gradient(120deg,#0f1215 0%,#111418 100%);color:var(--ink);min-height:100vh}
+        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
         .container{max-width:980px;margin:0 auto;padding:24px}
         header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
         .brand{font-weight:800;letter-spacing:.5px;text-transform:uppercase}
         .brand span{color:var(--accent)}
         a{color:inherit;text-decoration:none}
-        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
         h1{margin:0 0 12px}
         form .group{margin-bottom:14px}
         label{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
-        input[type=text],input[type=number],textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d1014;color:var(--ink);outline:none}
+        input[type=text],input[type=number],textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
         textarea{min-height:110px;resize:vertical}
         .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
         .actions{display:flex;gap:10px;align-items:center}
-        .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(230,57,70,.35);transition:transform .15s ease,box-shadow .15s ease}
-        .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(230,57,70,.45)}
+        
+        /* Tombol disamakan dengan style modern (biru, pill, gradien) */
+        .btn{
+            display:inline-flex;align-items:center;gap:8px;
+            background: linear-gradient(45deg, var(--accent), var(--accent2));
+            color:white;
+            border:0;
+            border-radius: 999px; /* Diubah ke pill */
+            padding:10px 16px; /* Disesuaikan */
+            font-weight:600;
+            cursor:pointer;
+            box-shadow: 0 4px 12px rgba(30,136,229,.25);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        }
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 18px rgba(30,136,229,.35);
+            filter: brightness(1.05);
+        }
+
         .muted{color:var(--muted)}
-        .alert{margin:12px 0 18px;padding:12px 14px;border:1px solid #3a231f;background:#1a1211;color:#ffb4a8;border-radius:10px}
+        
+        /* Alert diubah ke style terang (latar merah muda, teks merah tua) */
+        .alert{margin:12px 0 18px;padding:12px 14px;border:1px solid #f5c6cb;background:#f8d7da;color:#721c24;border-radius:10px}
+        
         .back{color:var(--muted)}
         .back:hover{color:var(--ink)}
+        
         .shine{position:relative;overflow:hidden}
-        .shine::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,.06) 50%,transparent 100%);animation:shine 2.8s infinite}
+        /* Efek kilau diubah menggunakan variabel --shine (biru) */
+        .shine::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(120deg,transparent 0%,var(--shine) 50%,transparent 100%);animation:shine 2.8s infinite}
+        
         @keyframes shine{0%{transform:translateX(-120%)}60%{transform:translateX(120%)}100%{transform:translateX(120%)}}
     </style>
+
 </head>
 <body>
 <div class="container">

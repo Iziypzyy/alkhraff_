@@ -15,27 +15,37 @@ try{
     <meta charset="UTF-8">
     <title>Detail Produk</title>
     <style>
-        :root{--bg:#0f1215;--card:#171b21;--muted:#9aa4b2;--accent:#e63946;--accent2:#f1fa8c;--ink:#e6ebf0;--line:#252b33;}
+        :root{
+            --bg:#ffffff; /* latar putih */
+            --card:#ffffff; /* kartu putih */
+            --muted:#5b7083; /* teks sekunder abu */
+            --accent:#1e88e5; /* biru utama */
+            --accent2:#1565c0; /* biru gelap sebagai aksen */
+            --ink:#1a1a1a; /* teks utama */
+            --line:#e6e9ef; /* garis border terang */
+            --shine:rgba(30,136,229,.08); /* efek kilau biru */
+        }
         *{box-sizing:border-box}
-        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:linear-gradient(120deg,#0f1215 0%,#111418 100%);color:var(--ink);min-height:100vh}
+        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
         .container{max-width:980px;margin:0 auto;padding:24px}
         header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
         .brand{font-weight:800;letter-spacing:.5px;text-transform:uppercase}
         .brand span{color:var(--accent)}
-        a{color:inherit;text-decoration:none}
-        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+        a{color:inherit;text-decoration:none} /* Diubah dari 'white' menjadi 'inherit' */
+        .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.08)} /* Shadow disesuaikan untuk tema terang */
         .product{display:grid;grid-template-columns:360px 1fr;gap:20px;align-items:start}
-        .img{width:100%;aspect-ratio:1/1.2;background:#0d1014;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+        .img{width:100%;aspect-ratio:1/1.2;background:#f5f7fb;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden} /* Background diubah dari gelap ke terang */
         .img img{width:100%;height:100%;object-fit:cover}
-        .price{font-size:20px;color:var(--accent2)}
+        .price{font-size:20px;color:var(--accent2)} /* Sekarang menjadi biru tua sesuai palet */
         .muted{color:var(--muted)}
         .badge{display:inline-block;border:1px dashed var(--line);padding:6px 10px;border-radius:999px;margin:8px 0;color:var(--muted)}
     </style>
+
 </head>
 <body>
 <div class="container">
     <header>
-        <div class="brand">ALK<span>HRAFF</span> Streetwear</div>
+        <div class="brand">ALK<span>HRAFF</div>
         <a href="index.php" class="muted">Kembali</a>
     </header>
 
